@@ -71,7 +71,7 @@ variable "options" {
   default = {}
 
   validation {
-    condition = try(var.options.delimiter, null) == null || can(regex("^[a-zA-Z0-9-_]{0,3}$", var.options.delimiter))
+    condition     = try(var.options.delimiter, null) == null || can(regex("^[a-zA-Z0-9-_]{0,3}$", var.options.delimiter))
     error_message = "options.delimiter must be up to three characters containing only alphanumeric characters, hyphen, or underscore."
   }
 

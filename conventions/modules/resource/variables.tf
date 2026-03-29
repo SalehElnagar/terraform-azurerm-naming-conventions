@@ -67,18 +67,24 @@ variable "options" {
     use_short_environment   = optional(bool, false)
     include_global_location = optional(bool, true)
     split_on_label          = optional(string)
+    name_override           = optional(string)
     label_order             = optional(list(string), [])
   })
   default = {}
 
   validation {
-    condition = try(var.options.delimiter, null) == null || can(regex("^[a-zA-Z0-9-_]{0,3}$", var.options.delimiter))
+    condition     = try(var.options.delimiter, null) == null || can(regex("^[a-zA-Z0-9-_]{0,3}$", var.options.delimiter))
     error_message = "options.delimiter must be up to three characters containing only alphanumeric characters, hyphen, or underscore."
   }
 
   validation {
-    condition = try(var.options.split_on_label, null) == null || can(regex("^[a-zA-Z_]+$", var.options.split_on_label))
+    condition     = try(var.options.split_on_label, null) == null || can(regex("^[a-zA-Z_]+$", var.options.split_on_label))
     error_message = "options.split_on_label must reference a label name (letters and underscores only)."
+  }
+
+  validation {
+    condition     = try(var.options.name_override, null) == null || length(trimspace(var.options.name_override)) > 0
+    error_message = "options.name_override must be null or a non-empty string."
   }
 
   validation {

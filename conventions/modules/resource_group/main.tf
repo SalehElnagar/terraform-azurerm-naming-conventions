@@ -36,8 +36,8 @@ locals {
     }
   }
 
-  label_order_source = length(local.options.label_order) > 0 ? local.options.label_order : local.defaults.label_order
-  delimiter          = coalesce(local.options.delimiter, local.defaults.delimiter)
+  label_order_source  = length(local.options.label_order) > 0 ? local.options.label_order : local.defaults.label_order
+  delimiter           = coalesce(local.options.delimiter, local.defaults.delimiter)
   regex_replace_chars = coalesce(local.options.regex_replace_chars, local.defaults.regex_replace_chars)
 
   prefix               = upper(trimspace(try(var.naming.prefix, "RG")))
@@ -109,11 +109,11 @@ locals {
   resource_group_name = join(local.delimiter, local.labels)
 
   tags_context = {
-    namespace              = local.namespace
-    purpose                = local.purpose
-    environment            = local.environment
+    namespace             = local.namespace
+    purpose               = local.purpose
+    environment           = local.environment
     "EnvironmentInstance" = local.environment_instance
-    location               = local.mapped_location
+    location              = local.mapped_location
   }
 
   generated_tags = {

@@ -9,7 +9,7 @@ output "name_prefix" {
 
   precondition {
     condition     = local.options.split_on_label == null || local.is_split
-    error_message = format("options.split_on_label '%s' must be part of the resolved label order.", local.options.split_on_label)
+    error_message = local.options.split_on_label == null ? "options.split_on_label must be null or part of the resolved label order." : format("options.split_on_label '%s' must be part of the resolved label order.", local.options.split_on_label)
   }
 }
 
@@ -77,4 +77,3 @@ output "tags" {
   value       = local.resource_tags
   description = "Normalized Tag map"
 }
-

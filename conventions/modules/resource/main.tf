@@ -14,6 +14,7 @@ locals {
     use_short_environment   = try(var.options.use_short_environment, false)
     include_global_location = try(var.options.include_global_location, true)
     split_on_label          = try(var.options.split_on_label, null)
+    name_override           = try(var.options.name_override, null)
     label_order             = try(var.options.label_order, [])
   }
 
@@ -37,16 +38,16 @@ locals {
     }
   }
 
-  label_order_source = length(local.options.label_order) > 0 ? local.options.label_order : local.defaults.label_order
-  delimiter          = coalesce(local.options.delimiter, local.defaults.delimiter)
+  label_order_source  = length(local.options.label_order) > 0 ? local.options.label_order : local.defaults.label_order
+  delimiter           = coalesce(local.options.delimiter, local.defaults.delimiter)
   regex_replace_chars = coalesce(local.options.regex_replace_chars, local.defaults.regex_replace_chars)
 
-  prefix      = trimspace(var.naming.prefix)
-  location    = trimspace(var.naming.location)
-  namespace   = replace(trimspace(var.naming.namespace), local.regex_replace_chars, local.defaults.replacement)
-  purpose     = replace(trimspace(var.naming.purpose), local.regex_replace_chars, local.defaults.replacement)
-  attributes  = [for attribute in try(var.naming.attributes, []) : replace(trimspace(attribute), local.regex_replace_chars, local.defaults.replacement)]
-  environment = trimspace(var.naming.environment)
+  prefix               = trimspace(var.naming.prefix)
+  location             = trimspace(var.naming.location)
+  namespace            = replace(trimspace(var.naming.namespace), local.regex_replace_chars, local.defaults.replacement)
+  purpose              = replace(trimspace(var.naming.purpose), local.regex_replace_chars, local.defaults.replacement)
+  attributes           = [for attribute in try(var.naming.attributes, []) : replace(trimspace(attribute), local.regex_replace_chars, local.defaults.replacement)]
+  environment          = trimspace(var.naming.environment)
   environment_instance = try(var.naming.environment_instance, 0)
 
   label_order = [
@@ -128,16 +129,16 @@ locals {
     if(local.is_split && length(tostring(local.name_context[l])) > 0)
   ]
 
-  resource_name        = join(local.delimiter, local.labels)
+  resource_name        = try(trimspace(local.options.name_override), "") != "" ? trimspace(local.options.name_override) : join(local.delimiter, local.labels)
   resource_name_prefix = join(local.delimiter, local.prefix_labels)
   resource_name_suffix = join(local.delimiter, local.suffix_labels)
 
   tags_context = {
-    namespace              = local.namespace
-    purpose                = local.purpose
-    environment            = local.environment
+    namespace             = local.namespace
+    purpose               = local.purpose
+    environment           = local.environment
     "EnvironmentInstance" = local.environment_instance
-    location               = local.mapped_location
+    location              = local.mapped_location
   }
 
   generated_tags = {
