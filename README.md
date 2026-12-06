@@ -38,3 +38,11 @@ codes, the label order, and supplemental tags can all be customized.
 ## Local checks
 
 Run `terraform init -backend=false`, `terraform validate`, and `terraform test`.
+
+## Source history
+
+The three original changes to the naming and tag modules are retained in this
+repository's ancestry with their original Git authors and timestamps. Their
+commit IDs differ because the history includes only the four relevant module
+directories. Each imported commit records its original upstream commit ID.
+Registry packaging is recorded separately at its actual date.
